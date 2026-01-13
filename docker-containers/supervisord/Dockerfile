@@ -4,10 +4,7 @@ COPY --from=composer:2.9.3 /usr/bin/composer /usr/bin/composer
 
 RUN apk update \
  && apk add --no-cache \
-    mysql-client \
     supervisor \
- && docker-php-ext-install \
-    mysqli \
  && rm -rf /var/cache/apk/*
 
 ARG APP_USER_ID
