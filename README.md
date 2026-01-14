@@ -22,7 +22,7 @@
 make up
 ```
 
-<p>このコマンド1つで、環境構築が開始します。環境構築が完了すると、自動的に1分ごとに `code/output.txt` ファイルにタイムスタンプが記録されます。</p>
+<p>このコマンド1つで、環境構築が開始します。環境構築が完了すると、自動的に1分ごとに <code>code/output.txt</code> ファイルにタイムスタンプが記録されます。</p>
 
 ### 🚮 環境の破棄
 
@@ -34,7 +34,7 @@ docker compose down
 
 ### 🧒 標準ユーザー
 
-<p>環境構築時に `app-user` という名前の標準ユーザーを構築時に自動的に作成します。</p>
+<p>環境構築時に <code>app-user</code> という名前の標準ユーザーを構築時に自動的に作成します。</p>
 
 ### ⏰️ supervisord プロセス
 
@@ -53,7 +53,7 @@ docker compose down
 | /etc/supervisord.conf  | -rw------- (0600) | root:root |                                                      |
 | /etc/crontabs/app-user | -rw------- (0600) | root:root | 「app-user」の定期処理であるが、所有者ならびにグループは必ず root:root に設定すること |
 
-<p>💁‍♀️ Alpine Linux の supervisord では、`/etc/crontabs` ディレクトリ内のファイルの所有者・パーミッションに厳格な制約があります。必ず `root:root` なおかつ `-rw------- (0600)` に設定する必要があります。</p>
+<p>💁‍♀️ Alpine Linux の supervisord では、<code>/etc/crontabs</code> ディレクトリ内のファイルの所有者・パーミッションに厳格な制約があります。必ず <code>oot:root</code> なおかつ <code>-rw------- (0600)</code> に設定する必要があります。</p>
 
 ## ⚠️ 注意事項
 
