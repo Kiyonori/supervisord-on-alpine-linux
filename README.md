@@ -44,7 +44,9 @@ docker compose down
 #### 👩‍🏫 なぜ定期処理を root で実行しないのか
 
 - Docker コンテナ内の `app-user` と、ホスト OS 側のログインユーザーは、 環境構築時に UID / GID を合わせる形で自動的に対応付けを行っています。
-- これにより、Docker コンテナ内で作成されたファイルが ホスト OS 側からアクセスできなくなる問題を回避しています。
+- これにより、Docker コンテナ内で作成されたファイルが ホスト OS 側から <u>アクセスできなくなる問題 (注1)</u> を回避しています。
+
+(注1) この現象は Docker がネイティブで稼働する Linux で顕著になります。
 
 ## 🔧 supervisor 設定ファイルの配置
 
@@ -53,9 +55,17 @@ docker compose down
 | /etc/supervisord.conf  | -rw------- (0600) | root:root |                                                      |
 | /etc/crontabs/app-user | -rw------- (0600) | root:root | 「app-user」の定期処理であるが、所有者ならびにグループは必ず root:root に設定すること |
 
-<p>💁‍♀️ Alpine Linux の supervisord では、<code>/etc/crontabs</code> ディレクトリ内のファイルの所有者・パーミッションに厳格な制約があります。必ず <code>oot:root</code> なおかつ <code>-rw------- (0600)</code> に設定する必要があります。</p>
+**💁‍♀️ ヒント**
+
+- Alpine Linux の supervisord では、<code>/etc/crontabs</code> ディレクトリ内のファイルの所有者・パーミッションに厳格な制約があります。必ず <code>oot:root</code> なおかつ <code>-rw------- (0600)</code> に設定する必要があります。
+- <code>/etc/crontabs/app-user</code> ファイルの末尾は改行がなくても動きます。
 
 ## ⚠️ 注意事項
 
 - 本リポジトリは構築例を示すことを目的としており、本番利用時は要件に応じた調整が必要です。
 - `app-user` ファイルの内容や実行頻度は要件に応じて適切に設定してください。
+
+## 🍀 類似として
+
+[Kiyonori/supervisord-on-debian](https://github.com/Kiyonori/supervisord-on-debian) があります。
+そちらでは Debian をベースイメージに用いて、本リポジトリと同等の構築例示しています。お好きな方を利用ください。
